@@ -45,7 +45,8 @@ single-band numeric data only}
 \item{col}{colours to map single-band data to}
 
 \item{breaks}{a set of finite numeric breakpoints for the colours, one more
-break than colour (if not, colours are interpolated to fit)}
+break than colour (if not, colours are interpolated to fit); values outside
+the breaks display as 'na.col' (or as the end colours with palr 0.5.0)}
 
 \item{alpha}{optional constant opacity in \verb{[0, 1]} (or vector/matrix,
 recycled) applied on top of any existing alpha channel; not supported for
