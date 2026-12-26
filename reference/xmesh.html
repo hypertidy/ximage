@@ -115,7 +115,8 @@ the same colour mapping as <code><a href="ximage.html">ximage()</a></code> ('col
 
 <dt id="arg-breaks">breaks<a class="anchor" aria-label="anchor" href="#arg-breaks"></a></dt>
 <dd><p>a set of finite numeric breakpoints for the colours, one more
-break than colour (if not, colours are interpolated to fit)</p></dd>
+break than colour (if not, colours are interpolated to fit); values outside
+the breaks display as 'na.col' (or as the end colours with palr 0.5.0)</p></dd>
 
 
 <dt id="arg-zlim">zlim<a class="anchor" aria-label="anchor" href="#arg-zlim"></a></dt>
@@ -192,7 +193,7 @@ values linearly across its triangle (quads are split in two), then draws
 the result with <code><a href="ximage.html">ximage()</a></code>: smooth shading, and the cost is in pixels
 not faces, so it suits big meshes. Face values are constant on each face,
 pixels outside the mesh are 'na.col'. It needs the cdtr package (&gt;= 0.2.0,
-for <code>cdtr::cdt_locate()</code>), and falls back to "polygon" with a message.</p>
+for <code><a href="https://hypertidy.github.io/cdtr/reference/cdt_locate.html" class="external-link">cdtr::cdt_locate()</a></code>), and falls back to "polygon" with a message.</p>
 <p>Faces with a vertex that is not finite are dropped, so a projected mesh
 can mark vertices that fail (or faces to remove, such as those crossing
 the dateline) with <code>NA</code>.</p>
@@ -219,7 +220,6 @@ the dateline) with <code>NA</code>.</p>
 <span class="r-in"><span>  <span class="fu">xmesh</span><span class="op">(</span><span class="va">tri</span>, value <span class="op">=</span> <span class="va">z</span>, method <span class="op">=</span> <span class="st">"raster"</span>, asp <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="op">}</span></span></span>
 <span class="r-plt img"><img src="xmesh-2.png" alt="" width="700" height="433"></span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> method = "raster" needs the cdtr package (&gt;= 0.2.0), drawing polygons instead</span>
 <span class="r-plt img"><img src="xmesh-3.png" alt="" width="700" height="433"></span>
 </code></pre></div>
     </div>

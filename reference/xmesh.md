@@ -59,7 +59,8 @@ xmesh(
 - breaks:
 
   a set of finite numeric breakpoints for the colours, one more break
-  than colour (if not, colours are interpolated to fit)
+  than colour (if not, colours are interpolated to fit); values outside
+  the breaks display as 'na.col' (or as the end colours with palr 0.5.0)
 
 - zlim:
 
@@ -147,7 +148,8 @@ then draws the result with
 smooth shading, and the cost is in pixels not faces, so it suits big
 meshes. Face values are constant on each face, pixels outside the mesh
 are 'na.col'. It needs the cdtr package (\>= 0.2.0, for
-`cdtr::cdt_locate()`), and falls back to "polygon" with a message.
+[`cdtr::cdt_locate()`](https://hypertidy.github.io/cdtr/reference/cdt_locate.html)),
+and falls back to "polygon" with a message.
 
 Faces with a vertex that is not finite are dropped, so a projected mesh
 can mark vertices that fail (or faces to remove, such as those crossing
@@ -175,5 +177,4 @@ if (requireNamespace("cdtr", quietly = TRUE)) {
   xmesh(tri, value = z, method = "raster", asp = 1)
 }
 
-#> method = "raster" needs the cdtr package (>= 0.2.0), drawing polygons instead
 ```

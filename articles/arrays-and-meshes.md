@@ -206,6 +206,12 @@ z <- sin(tri$P[, 1] * 4) * cos(tri$P[, 2] * 4)
 op <- par(mfrow = c(1, 2), mar = c(2, 2, 1, 1))
 xmesh(tri, value = z, border = "grey30", asp = 1)
 xmesh(tri, value = z, method = "raster", segments = TRUE, asp = 1)
+```
+
+![](arrays-and-meshes_files/figure-html/mesh-cdtr-1.png)
+
+``` r
+
 par(op)
 ```
 

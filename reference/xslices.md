@@ -68,7 +68,8 @@ xpanels(
 - breaks:
 
   a set of finite numeric breakpoints for the colours, one more break
-  than colour (if not, colours are interpolated to fit)
+  than colour (if not, colours are interpolated to fit); values outside
+  the breaks display as 'na.col' (or as the end colours with palr 0.5.0)
 
 - alpha:
 
