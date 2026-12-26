@@ -1,5 +1,9 @@
 # ximage dev
 
+* With versions of palr after 0.5.0 values outside `breaks` display as `na.col`,
+ as `image()` does and as values outside `zlim` already do. They were given the
+ end colours. A value equal to a break is now in the interval below it.
+
 * Arrays with more than two dimensions are drawn one 2D slice at a time.
  The spatial dimensions are found by name (`names(dim())` as
  `zaro::zaro_read()` gives, `names(dimnames())` as `zaro::zaro_array()`

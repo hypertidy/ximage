@@ -32,11 +32,14 @@ test_that("breaks bin values, colours interpolate to fit (issue 10)", {
               breaks = c(0, 1, 2, 10))
   expect_length(unique(as.vector(h)), 3L)
   expect_identical(h[1, 2], h[2, 2])
-  ## values outside user breaks clamp to the end bins
-  h <- to_hex(matrix(c(-5, 50), 1), col = c("black", "gray", "white"),
-              breaks = c(0, 1, 2, 10))
-  expect_identical(h[1, 1], "black")
-  expect_identical(h[1, 2], "white")
+})
+
+test_that("values outside breaks are na.col, as in image()", {
+  ## up to 0.5.0 palr gave these the end colours
+  skip_if_not_installed("palr", "0.5.0.9001")
+  h <- to_hex(matrix(c(-5, 0, 1, 2, 10, 50), 1), col = c("black", "gray", "white"),
+              breaks = c(0, 1, 2, 10), na.col = "green")
+  expect_identical(as.vector(h), c("green", "black", "black", "gray", "white", "green"))
 })
 
 test_that("zlim anchors the palette and masks outside values", {
